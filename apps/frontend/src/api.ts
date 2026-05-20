@@ -23,14 +23,6 @@ export type CartDTO = {
   status: number
 }
 
-export type CartEntity = {
-  cartId: number
-  sessionId: number
-  productId: number
-  amountSelected: number
-  status: number
-}
-
 export type SessionDTO = {
   analyticsId: string
   loginTimestamp: string
@@ -61,8 +53,17 @@ export type EndpointStatus = {
   details?: string
 }
 
-// const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? '/api'
-const API_BASE_URL = "http://localhost:8081/api"
+export type OrderItemRequestDTO = {
+  productId: string
+  quantity: number
+}
+
+export type OrderRequestDTO = {
+  publicId?: string | null
+  items: OrderItemRequestDTO[]
+}
+
+const API_BASE_URL = '/api'
 
 async function requestJson<T>(
   path: string,
@@ -133,7 +134,8 @@ export function updateProduct(product: ProductDTO) {
 }
 
 export function setProductInactive(publicId: string) {
-  return requestJson<ProductDTO>(`/product/setProductInactive/${publicId}`, {
+  // Geändert von '/product/setProductInactive/' auf '/admin/deleteProduct/'
+  return requestJson<ProductDTO>(`/admin/deleteProduct/${publicId}`, {
     method: 'PATCH',
   })
 }
@@ -150,7 +152,7 @@ export function getCart(analyticsId: string) {
 }
 
 export function addToCart(cartEntry: CartDTO) {
-  return requestJson<CartEntity>('/cart/addToCart', {
+  return requestJson<CartDTO>('/cart/addToCart', {
     method: 'POST',
     body: JSON.stringify(cartEntry),
   })
@@ -163,6 +165,13 @@ export function removeFromCart(analyticsId: string, publicProductId: string) {
       method: 'POST',
     },
   )
+}
+
+export function createOrder(orderData: OrderRequestDTO) {
+  return requestJson<unknown>('/order/createOrder', {
+    method: 'POST',
+    body: JSON.stringify(orderData),
+  })
 }
 
 export function checkApiHealth() {
@@ -235,4 +244,8 @@ export async function checkDatabaseHealth(): Promise<EndpointStatus> {
       details: error instanceof Error ? error.message : 'Request failed',
     }
   }
+}
+
+export function getUserInvoices(analyticsId: string) {
+  return requestJson<unknown[]>(`/invoice/user/${analyticsId}`)
 }
