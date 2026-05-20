@@ -35,6 +35,8 @@ management:
         allowed-origins: 
           - "http://localhost:3000"
           - "http://localhost:5173"
+          - "https://webshop.saransig.com"
+          - "http://4.223.68.128:300"
         allowed-methods: "GET, OPTIONS"
         allowed-headers: "*"
         allow-credentials: true
