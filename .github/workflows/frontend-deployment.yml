@@ -45,6 +45,7 @@ jobs:
             echo '> 3. Starte neuen Container...'
             docker run -d \
               --name ${{ env.CONTAINER_NAME }} \
+              --network asta-network \
               -p ${{ env.EXTERNAL_PORT }}:${{ env.INTERNAL_PORT }} \
               --restart unless-stopped \
               $GHCR_IMAGE
@@ -84,6 +85,7 @@ jobs:
             echo '> 3. Starte neuen Container...'
             docker run -d \
               --name ${{ env.CONTAINER_NAME }} \
+              --network asta-network \
               -p ${{ env.EXTERNAL_PORT }}:${{ env.INTERNAL_PORT }} \
               --restart unless-stopped \
               $GHCR_IMAGE
