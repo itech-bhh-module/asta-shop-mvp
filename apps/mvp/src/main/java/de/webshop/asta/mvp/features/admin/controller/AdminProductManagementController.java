@@ -32,7 +32,7 @@ public class AdminProductManagementController {
         return ResponseEntity.ok(productDbService.addProduct(product));
     }
 
-    @PostMapping("/deleteProduct/{id}")
+    @PatchMapping("/deleteProduct/{id}")
     public ResponseEntity<?> deleteProduct(@PathVariable("id") UUID publicId){
         productDbService.setProductInactiveByPublicId(publicId);
         return ResponseEntity.ok().build();

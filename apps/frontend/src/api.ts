@@ -134,7 +134,8 @@ export function updateProduct(product: ProductDTO) {
 }
 
 export function setProductInactive(publicId: string) {
-  return requestJson<ProductDTO>(`/product/setProductInactive/${publicId}`, {
+  // Geändert von '/product/setProductInactive/' auf '/admin/deleteProduct/'
+  return requestJson<ProductDTO>(`/admin/deleteProduct/${publicId}`, {
     method: 'PATCH',
   })
 }

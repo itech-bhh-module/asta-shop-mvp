@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState, useRef } from 'react'
+import ReactMarkdown from 'react-markdown'
 import {
   addProduct,
   addToCart,
@@ -396,9 +397,13 @@ function ProductDetail({ product }: { product: ProductDTO }) {
       <div>
         <p style={{ fontSize: '0.65rem', textTransform: 'uppercase', fontWeight: 800, color: '#008296', margin: 0 }}>{product.tag || 'ohne Tag'}</p>
         <h3 style={{ fontSize: '1.125rem', fontWeight: 800, margin: '0.25rem 0', color: '#000000' }}>{product.name}</h3>
-        <p style={{ fontSize: '0.85rem', color: '#4b5563', lineHeight: 1.4, marginBottom: '0.75rem' }}>{product.description || 'Keine Beschreibung hinterlegt.'}</p>
-        <div style={{ fontSize: '0.7rem', backgroundColor: '#f3f4f6', padding: '0.5rem', borderRadius: '0.375rem', fontFamily: 'monospace', color: '#6b7280' }}>
-          ID: {product.publicId?.slice(0, 8) ?? 'n/a'}
+        
+        <div className="markdown-content" style={{ fontSize: '0.85rem', color: '#4b5563', lineHeight: 1.5, marginBottom: '0.75rem' }}>
+          {product.description ? (
+            <ReactMarkdown>{product.description}</ReactMarkdown>
+          ) : (
+            'Keine Beschreibung hinterlegt.'
+          )}
         </div>
       </div>
     </div>
@@ -730,7 +735,16 @@ function AdminPanel({ onRefreshProducts, products, productsError, productsLoadin
             {notice && <NoticeMessage notice={notice} />}
 
             <label style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem', fontSize: '0.75rem', fontWeight: 'bold' }}>Name<input type="text" value={form.name} onChange={e => setForm(prev => ({...prev, name: e.target.value}))} style={{ padding: '0.5rem', border: '1px solid #d1d5db', borderRadius: '4px' }} /></label>
-            <label style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem', fontSize: '0.75rem', fontWeight: 'bold' }}>Beschreibung<textarea value={form.description} onChange={e => setForm(prev => ({...prev, description: e.target.value}))} rows={3} style={{ padding: '0.5rem', border: '1px solid #d1d5db', borderRadius: '4px' }} /></label>
+            <label style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem', fontSize: '0.75rem', fontWeight: 'bold' }}>
+              Beschreibung (Unterstützt Markdown)
+              <textarea 
+                value={form.description} 
+                onChange={e => setForm(prev => ({...prev, description: e.target.value}))} 
+                rows={6} 
+                placeholder="## Passform&#10;- Fällt normal aus&#10;&#10;## Maße&#10;| Größe | Breite | Länge |&#10;|---|---|---|&#10;| M | 52 cm | 70 cm |"
+                style={{ padding: '0.5rem', border: '1px solid #d1d5db', borderRadius: '4px', fontFamily: 'sans-serif' }} 
+              />
+            </label>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
               <label style={{ fontSize: '0.75rem', fontWeight: 'bold' }}>Preis (€)<input type="text" value={form.priceEuro} onChange={e => setForm(prev => ({...prev, priceEuro: e.target.value}))} style={{ width: '100%', padding: '0.5rem', marginTop: '0.25rem' }} /></label>
               <label style={{ fontSize: '0.75rem', fontWeight: 'bold' }}>Bestand<input type="number" value={form.amountInStock} onChange={e => setForm(prev => ({...prev, amountInStock: e.target.value}))} style={{ width: '100%', padding: '0.5rem', marginTop: '0.25rem' }} /></label>
