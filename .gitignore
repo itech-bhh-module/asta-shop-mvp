@@ -1,6 +1,10 @@
 
 .env
 db-data/
+docker-compose.override.*
+compose.override.*
+!docker-compose.override.example.*
+!compose.override.example.*
 
 
 target/

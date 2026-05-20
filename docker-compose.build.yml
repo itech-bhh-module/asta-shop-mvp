@@ -1,0 +1,12 @@
+services:
+  backend:
+    image: ghcr.io/itech-bhh-module/asta-shop-mvp/backend:${TAG:?TAG is required}
+    build:
+      context: ./apps/mvp
+      dockerfile: Dockerfile
+
+  frontend:
+    image: ghcr.io/itech-bhh-module/asta-shop-mvp/frontend:${TAG:?TAG is required}
+    build:
+      context: ./apps/frontend
+      dockerfile: Dockerfile
