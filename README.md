@@ -190,3 +190,16 @@ Dieses Projekt ist **nicht lizenziert** und dient ausschließlich Bildungszwecke
 
 > ---
 
+## Docker Compose Dateien
+
+Dieses Projekt nutzt mehrere Compose-Dateien für unterschiedliche Zwecke:
+
+| Datei | Zweck | Typischer Befehl |
+| --- | --- | --- |
+| `docker-compose.yml` | Lokale Full-Stack-Entwicklung mit Datenbank, Backend und Frontend. Backend und Frontend werden lokal aus dem Source gebaut. | `docker compose -f docker-compose.yml up -d` |
+| `docker-compose.db.yml` | Nur lokale Datenbank, wenn Backend/Frontend direkt aus IDE, Maven oder Vite gestartet werden. | `docker compose -f docker-compose.db.yml up -d` |
+| `docker-compose.build.yml` | CI-Build für GitHub Actions. Baut und pusht Backend-/Frontend-Images in die GitHub Container Registry. | `TAG=<tag> docker compose -f docker-compose.build.yml build` |
+| `docker-compose.override.yaml` | Optionale lokale Override-Datei. Wird von Docker Compose automatisch geladen und ist nicht fürs Repo gedacht. | Nur lokal verwenden |
+
+Die echte `.env` wird nicht committed. Als Vorlage dient `.env.example`.
+

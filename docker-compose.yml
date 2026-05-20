@@ -1,24 +1,31 @@
-version: "3.8"
 services:
   database:
     image: postgres:17
     ports:
       - "5432:5432"
     environment:
-      POSTGRES_USER: ${POSTGRES_USER}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-postgres}
+      POSTGRES_USER: ${POSTGRES_USER:-admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+    volumes:
+      - postgres_dev_data:/var/lib/postgresql/data
+
   backend:
-    image: ghcr.io/itech-bhh-module/asta-shop-mvp/backend:${TAG}
     build:
       context: ./apps/mvp
       dockerfile: Dockerfile
-    container_name: backend-container
+    container_name: Backend-Container
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://database:5432/${POSTGRES_DB:-postgres}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-admin}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
     ports:
       - "8081:8081"
+    depends_on:
+      - database
     restart: unless-stopped
 
   frontend:
-    image: ghcr.io/itech-bhh-module/asta-shop-mvp/frontend:${TAG}
     build:
       context: ./apps/frontend
       dockerfile: Dockerfile
@@ -28,3 +35,6 @@ services:
     depends_on:
       - backend
     restart: unless-stopped
+
+volumes:
+  postgres_dev_data:
