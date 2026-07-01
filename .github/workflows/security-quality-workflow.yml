@@ -23,7 +23,7 @@ jobs:
         language: ['java', 'javascript']
     steps:
     - name: checkout repository
-      uses: actions/checkout@v6.0.2
+      uses: actions/checkout@v7
 
     - name: setup java jdk 21
       if: matrix.language == 'java'
@@ -60,7 +60,7 @@ jobs:
         working-directory: ./apps/frontend
     steps:
       - name: checkout repository
-        uses: actions/checkout@v6.0.2
+        uses: actions/checkout@v7
 
       - name: setup node
         uses: actions/setup-node@v4
